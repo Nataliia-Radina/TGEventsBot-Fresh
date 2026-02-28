@@ -20,7 +20,15 @@ export interface ProcessedEvent extends RawEvent {
   isNext7Days: boolean;
 }
 
-export type EventCategory = 'AI' | 'Product' | 'Engineering' | 'Business' | 'UX' | 'Lifestyle' | 'Other';
+export type EventCategory =
+  | 'AI'
+  | 'Product'
+  | 'Engineering'
+  | 'Business'
+  | 'UX'
+  | 'Lifestyle'
+  | 'Networking'
+  | 'Other';
 
 export interface CategoryKeywords {
   [key: string]: string[];

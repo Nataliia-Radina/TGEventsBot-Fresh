@@ -30,8 +30,9 @@ export class LLMCategorizationService {
             - Engineering: AI/ML engineering, building AI systems, AI infrastructure, AI tools development, prompt engineering, AI model development, MLOps, AI software development, programming languages (PHP, Python, Java, Kafka, etc.)
             - Business: AI startups, AI entrepreneurship, AI business strategy, AI funding, AI market opportunities, AI business applications, AI consulting
             - UX: AI UX design, designing for AI products, AI-assisted design, AI art, AI drawing tools, generative design, AI creative tools, human-AI interaction design
-            - Lifestyle: AI community events, AI networking, AI discussions, AI philosophy, AI ethics discussions, casual AI meetups
-            - Other: AI-related events that don't fit the above categories
+            - Lifestyle: Community events with a lighter vibe (casual meetups, discussions) that are still clearly AI/tech-related
+            - Networking: AI/tech networking, community drinks, mixers, meet & greet, demo nights, founder/product/tech drinks, career/cv/interview nights when AI/tech-related
+            - Other: AI/tech-related events that don't fit the above categories
 
             IMPORTANT: Respond with ONLY the category name. Examples:
             - For "AmsterdamPHP Monthly Meeting" → Engineering
@@ -39,7 +40,7 @@ export class LLMCategorizationService {
             - For "Apache Kafka x WarpStream" → Engineering
             - For "Model Context Protocol Risks and Security Requirements" → AI
             
-            Your response must be exactly one word: AI, Product, Engineering, Business, UX, Lifestyle, or Other.`
+            Your response must be exactly one word: AI, Product, Engineering, Business, UX, Lifestyle, Networking, or Other.`
           },
           {
             role: 'user',
@@ -56,7 +57,7 @@ export class LLMCategorizationService {
 
       // Clean up the response - extract just the category name
       // Handle cases like "AI: Core AI/ML topics" -> "AI"
-      const categoryMatch = category.match(/^(AI|Product|Engineering|Business|UX|Lifestyle|Other)/i);
+      const categoryMatch = category.match(/^(AI|Product|Engineering|Business|UX|Lifestyle|Networking|Other)/i);
       if (categoryMatch) {
         category = categoryMatch[1];
         console.log(`🤖 Extracted category: "${category}"`);
@@ -76,7 +77,7 @@ export class LLMCategorizationService {
       console.log(`🤖 Final category for "${event.title}": "${category}"`);
 
       // Validate the response
-      const validCategories: EventCategory[] = ['AI', 'Product', 'Engineering', 'Business', 'UX', 'Lifestyle', 'Other'];
+      const validCategories: EventCategory[] = ['AI', 'Product', 'Engineering', 'Business', 'UX', 'Lifestyle', 'Networking', 'Other'];
       if (validCategories.includes(category as EventCategory)) {
         return category as EventCategory;
       } else {
