@@ -139,6 +139,7 @@ export class TelegramService {
       Business: '💼',
       UX: '🎨',
       Lifestyle: '🏃',
+      Networking: '🤝',
       Other: '📌'
     };
     return categoryEmojis[category] || '📌';

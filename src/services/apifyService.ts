@@ -214,22 +214,49 @@ export class ApifyService {
 
     const searchText = `${event.title} ${event.description} ${event.org}`.toLowerCase();
 
-    // Check for excluded keywords first
+    // First check for tech/AI signal
+    const isTech = techKeywords.some(keyword => searchText.includes(keyword));
+
+    // Career / networking style events that we WANT to include if they are AI/tech-related
+    // e.g. AI networking drinks, AI CV improvements, AI interview prep, etc.
+    const allowedCareerKeywords = [
+      'cv',
+      'resume',
+      'interview',
+      'career',
+      'job',
+      'hiring',
+      'recruit',
+      'portfolio',
+      'personal branding',
+      'networking',
+      'meet & greet',
+      'mixer',
+      'drinks',
+    ];
+    const hasAllowedCareerKeyword = allowedCareerKeywords.some(keyword => searchText.includes(keyword));
+
+    // Only exclude events when there's NO tech/AI signal.
+    // This prevents false negatives like "AI philosophy", "AI community drinks", etc.
     const hasExcludedKeyword = excludeKeywords.some(keyword => searchText.includes(keyword));
-    if (hasExcludedKeyword) {
+    if (!isTech && hasExcludedKeyword) {
+      console.log(`❌ Excluded non-tech event: ${event.title}`);
       return false;
     }
 
-    // Check for tech keywords
-    const isTech = techKeywords.some(keyword => searchText.includes(keyword));
-    
-    if (isTech) {
-      console.log(`✅ Tech Event: ${event.title}`);
+    // If it's a career/networking style event, require at least some AI/tech signal.
+    const aiTechSignalKeywords = ['ai', 'artificial intelligence', 'machine learning', 'ml', 'llm', 'gpt', 'chatgpt', 'openai', 'data', 'tech', 'startup'];
+    const hasAiTechSignal = aiTechSignalKeywords.some(keyword => searchText.includes(keyword));
+
+    const keep = isTech || (hasAllowedCareerKeyword && hasAiTechSignal);
+
+    if (keep) {
+      console.log(`✅ Kept event: ${event.title}`);
     } else {
       console.log(`❌ Non-tech Event filtered out: ${event.title}`);
     }
-    
-    return isTech;
+
+    return keep;
   }
 
   private getEndDate(): Date {

@@ -25,6 +25,6 @@ export class EventCategorizer {
 
 
   static getSortedCategories(): EventCategory[] {
-    return ['AI', 'Product', 'Engineering', 'Business', 'UX', 'Lifestyle', 'Other'];
+    return ['AI', 'Product', 'Engineering', 'Business', 'UX', 'Networking', 'Lifestyle', 'Other'];
   }
 }

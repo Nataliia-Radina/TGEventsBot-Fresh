@@ -141,6 +141,7 @@ export class LinkedInService {
       Business: '💼',
       UX: '🎨',
       Lifestyle: '🏃',
+      Networking: '🤝',
       Other: '📌'
     };
     return categoryEmojis[category] || '📌';
