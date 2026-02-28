@@ -11,22 +11,22 @@ export const config = {
     }
   ],
   apify: {
-    token: process.env.APIFY_API_TOKEN,
+    token: process.env.APIFY_API_TOKEN?.trim(),
     meetupActorId: process.env.MEETUP_ACTOR_ID || 'filip_cicvarek/meetup-scraper',
     lumaActorId: process.env.LUMA_ACTOR_ID || 'lexis-solutions/lu-ma-scraper',
     timeout: 300000, // 5 minutes
   },
   telegram: {
-    botToken: process.env.TELEGRAM_BOT_TOKEN,
-    chatId: process.env.TELEGRAM_CHAT_ID,
+    botToken: process.env.TELEGRAM_BOT_TOKEN?.trim(),
+    chatId: process.env.TELEGRAM_CHAT_ID?.trim(),
   },
   openai: {
-    apiKey: process.env.OPENAI_API_KEY,
+    apiKey: process.env.OPENAI_API_KEY?.trim(),
   },
   linkedin: {
-    accessToken: process.env.LINKEDIN_ACCESS_TOKEN,
-    authorUrn: process.env.LINKEDIN_AUTHOR_URN,
-    apiVersion: process.env.LINKEDIN_API_VERSION || '202412',
+    accessToken: process.env.LINKEDIN_ACCESS_TOKEN?.trim(),
+    authorUrn: process.env.LINKEDIN_AUTHOR_URN?.trim(),
+    apiVersion: (process.env.LINKEDIN_API_VERSION || '202412').trim(),
   },
   defaultFilters: {
     "maxResults": 100,
